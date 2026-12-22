@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dio_store_12 — متجر أزياء الشارع</title>
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --surface: #121b2b;
+      --surface-2: #182338;
+      --border: #1f2e47;
+      --accent: #c81d1d;
+      --accent-hover: #e02424;
+      --text: #ffffff;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .ticker {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    button, select, input, textarea { font-family: inherit; }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .hero {
+      background: linear-gradient(160deg, #162238 0%, #0d1421 70%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 24px; margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 16px; font-size: 14px; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #0d1421;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .price { font-weight: 800; color: #fff; font-size: 15px; }
+    .old-price { color: var(--muted); text-decoration: line-through; font-size: 12px; }
+    .stock { font-size: 12px; color: var(--ok); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 22px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) {
+      .form-grid.two { grid-template-columns: repeat(2, 1fr); }
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .summary {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .summary .total { font-size: 17px; font-weight: 800; display: flex; justify-content: space-between; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      gap: 4px;
+    }
+    .bottom-nav button {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 12px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="ticker" id="tickerBar">توصيل لكل 69 ولاية • الدفع عند الاستلام • صنع محلي • dio_store_12</div>
+
+  <header>
+    <div class="brand">
+      <img src="./logo.webp" alt="dio_store_12 logo" />
+      <span id="brandName">dio_store_12</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="cartBtn" type="button">السلة (<span id="cartCount">0</span>)</button>
+      <button class="btn" id="adminToggleBtn" type="button">الإدارة</button>
+    </div>
+  </header>
+
+  <main class="container" id="storeView">
+    <section class="hero">
+      <h1>راك فالبلاصة الصحيحة — خير المودال لي عجبك ببري مش نورمال</h1>
+      <p>توصيل 69 ولاية، الدفع عند الاستلام</p>
+      <a href="#productsSection" class="btn btn-primary" style="text-decoration:none;display:inline-block;">تسوق الآن</a>
+      <div class="badges">
+        <span class="badge">الدفع عند الاستلام</span>
+        <span class="badge">توصيل لكل الولايات</span>
+        <span class="badge">صنع محلي</span>
+      </div>
+    </section>
+
+    <section id="productsSection">
+      <div class="toolbar">
+        <div class="cats" id="categoryButtons">
+          <button class="btn btn-primary" data-cat="all" type="button">الكل</button>
+          <button class="btn" data-cat="sweat" type="button">سويت</button>
+          <button class="btn" data-cat="ensemble" type="button">أونسومبل</button>
+          <button class="btn" data-cat="joggers" type="button">جوغرز</button>
+        </div>
+        <input type="search" id="searchInput" placeholder="ابحث عن منتج..." style="max-width:260px;" />
+      </div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <section class="panel" id="orderSection">
+      <h2>اطلب الآن – الدفع عند الاستلام</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px;">املأ معلوماتك وسنتصل بك لتأكيد الطلب</p>
+      <form id="codForm" class="form-grid two">
+        <input required id="custName" placeholder="الاسم الكامل" />
+        <input required id="custPhone" placeholder="رقم الهاتف" />
+        <input id="custPhone2" placeholder="رقم هاتف ثانٍ (اختياري)" />
+        <select required id="wilayaSelect">
+          <option value="">اختر الولاية (69 ولاية)</option>
+        </select>
+        <select id="deliveryType">
+          <option value="home">للمنزل</option>
+          <option value="desk">للمكتب</option>
+        </select>
+        <input required id="custAddress" placeholder="العنوان الكامل" />
+        <input id="custInsta" placeholder="حساب انستغرام (اختياري)" />
+        <input id="promoInput" placeholder="كود البرومو (اختياري)" />
+        <textarea id="custNote" placeholder="ملاحظة للطلب (اختياري)" style="grid-column:1/-1;" rows="2"></textarea>
+
+        <div class="summary" style="grid-column:1/-1;">
+          <div style="display:flex;justify-content:space-between;">
+            <span>المنتجات المختارة</span>
+            <strong id="selectedItemsLabel">لم يتم الاختيار بعد</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>سعر المنتجات</span>
+            <span id="subtotalText">0 دج</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>التوصيل</span>
+            <span id="deliveryText">يُحسب حسب الولاية</span>
+          </div>
+          <div class="total">
+            <span>المجموع</span>
+            <span id="totalText">0 دج</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="grid-column:1/-1;padding:12px;">
+          تأكيد الطلب (الدفع عند الاستلام)
+        </button>
+      </form>
+      <div id="orderStatusMsg" style="margin-top:10px;font-size:14px;color:var(--ok);"></div>
+    </section>
+  </main>
+
+  <section class="container hidden" id="adminView">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2>لوحة التحكم (المنتجات، الأسعار، والطلبات)</h2>
+        <button class="btn" id="backToStoreBtn" type="button">العودة للمتجر</button>
+      </div>
+
+      <div id="adminLoginBox" class="form-grid two" style="margin-top:14px;">
+        <input type="email" id="adminEmail" placeholder="بريد المسؤول" />
+        <input type="password" id="adminPass" placeholder="كلمة السر" />
+        <button class="btn btn-primary" id="adminLoginBtn" type="button" style="grid-column:1/-1;">دخول</button>
+      </div>
+
+      <div id="adminDashboard" class="hidden" style="margin-top:16px;">
+        <h3>إضافة منتج جديد</h3>
+        <form id="addProductForm" class="form-grid two">
+          <input required id="pName" placeholder="اسم المنتج" />
+          <select id="pCat">
+            <option value="sweat">سويت</option>
+            <option value="ensemble">أونسومبل</option>
+            <option value="joggers">جوغرز</option>
+          </select>
+          <input required type="number" id="pPrice" placeholder="السعر (دج)" />
+          <input type="number" id="pOldPrice" placeholder="السعر قبل الخصم (اختياري)" />
+          <input id="pImg" placeholder="رابط الصورة (افتراضي: ./logo.webp)" style="grid-column:1/-1;" />
+          <button class="btn btn-primary" type="submit" style="grid-column:1/-1;">حفظ المنتج</button>
+        </form>
+
+        <h3 style="margin-top:20px;">الطلبات الواردة</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>الزبون</th>
+              <th>الهاتف</th>
+              <th>الولاية</th>
+              <th>المنتج</th>
+              <th>المجموع</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">الرئيسية</button>
+    <button type="button" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">المتجر</button>
+    <button type="button" onclick="document.getElementById('orderSection').scrollIntoView({behavior:'smooth'})">الطلب</button>
+    <a href="https://wa.me/213000000000" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:12px;">WhatsApp</a>
+  </nav>
+
+  <script>
+    const STORE_NAME = "dio_store_12"; // بدّل الاسم هنا متى شئت
+    document.getElementById("brandName").textContent = STORE_NAME;
+    document.getElementById("tickerBar").textContent = `توصيل لكل 69 ولاية • الدفع عند الاستلام • صنع محلي • ${STORE_NAME}`;
+
+    const WILAYAS = [
+      "01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار",
+      "09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر",
+      "17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة",
+      "25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض",
+      "33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة",
+      "41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان",
+      "49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت",
+      "56 - جانت","57 - المغير","58 - المنيعة","59 - أفلو","60 - بريكة","61 - القنطرة","62 - بئر العاتر","63 - العريشة",
+      "64 - قصر الشلالة","65 - عين وسارة","66 - مسعد","67 - قصر البخاري","68 - العبادلة","69 - سيدي عيسى"
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "BAGGY JOGGERS DRAGON", cat: "joggers", price: 4500, oldPrice: null, img: "./logo.webp" },
+      { id: 2, name: "ZIP UP HOODIE VONACE", cat: "sweat", price: 3900, oldPrice: 4900, img: "./logo.webp" },
+      { id: 3, name: "ZIP UP HOODIE SPIDER", cat: "sweat", price: 3900, oldPrice: 4600, img: "./logo.webp" },
+      { id: 4, name: "ZIP UP HOODIE TRUST", cat: "sweat", price: 3800, oldPrice: 4500, img: "./logo.webp" },
+      { id: 5, name: "SWEAT DSVR", cat: "ensemble", price: 3800, oldPrice: null, img: "./logo.webp" },
+      { id: 6, name: "SWEAT ETOILE", cat: "ensemble", price: 3800, oldPrice: null, img: "./logo.webp" }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("dio_products") || "null") || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem("dio_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("dio_orders") || "[]");
+    let activeCat = "all";
+    let searchQuery = "";
+
+    const wilayaSelect = document.getElementById("wilayaSelect");
+    WILAYAS.forEach((w, idx) => {
+      const opt = document.createElement("option");
+      opt.value = w;
+      opt.dataset.homeFee = idx === 15 ? 500 : 800;
+      opt.dataset.deskFee = idx === 15 ? 350 : 550;
+      opt.textContent = w;
+      wilayaSelect.appendChild(opt);
+    });
+
+    function saveState() {
+      localStorage.setItem("dio_products", JSON.stringify(products));
+      localStorage.setItem("dio_cart", JSON.stringify(cart));
+      localStorage.setItem("dio_orders", JSON.stringify(orders));
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter(p =>
+        (activeCat === "all" || p.cat === activeCat) &&
+        p.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <img src="${p.img || './logo.webp'}" alt="${p.name}" />
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="price-row">
+              <span class="price">${p.price.toLocaleString()} دج</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice.toLocaleString()} دج</span>` : ""}
+            </div>
+            <div class="stock">● متوفر</div>
+            <button class="btn btn-primary" type="button" onclick="addToCart(${p.id})">أضف للطلب</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      saveState();
+      updateSummary();
+      document.getElementById("orderSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateSummary() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("selectedItemsLabel").textContent =
+        cart.length ? cart.map(i => `${i.name} ×${i.qty}`).join("، ") : "لم يتم الاختيار بعد";
+      document.getElementById("subtotalText").textContent = `${subtotal.toLocaleString()} دج`;
+
+      const selectedOpt = wilayaSelect.options[wilayaSelect.selectedIndex];
+      const dtype = document.getElementById("deliveryType").value;
+      let delivery = null;
+      if (selectedOpt && selectedOpt.value) {
+        delivery = Number(dtype === "desk" ? selectedOpt.dataset.deskFee : selectedOpt.dataset.homeFee);
+        document.getElementById("deliveryText").textContent = `${delivery.toLocaleString()} دج`;
+      } else {
+        document.getElementById("deliveryText").textContent = "يُحسب حسب الولاية";
+      }
+      document.getElementById("totalText").textContent = `${(subtotal + (delivery || 0)).toLocaleString()} دج`;
+    }
+
+    document.getElementById("categoryButtons").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll("#categoryButtons button").forEach(b => b.classList.remove("btn-primary"));
+      btn.classList.add("btn-primary");
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    wilayaSelect.addEventListener("change", updateSummary);
+    document.getElementById("deliveryType").addEventListener("change", updateSummary);
+
+    document.getElementById("codForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!cart.length) {
+        document.getElementById("orderStatusMsg").textContent = "اختر منتجًا واحدًا على الأقل قبل تأكيد الطلب.";
+        return;
+      }
+      const order = {
+        name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        wilaya: wilayaSelect.value,
+        items: cart.map(i => `${i.name} ×${i.qty}`).join("، "),
+        total: document.getElementById("totalText").textContent
+      };
+      orders.unshift(order);
+      cart = [];
+      saveState();
+      updateSummary();
+      renderOrders();
+      e.target.reset();
+      document.getElementById("orderStatusMsg").textContent = "تم تسجيل طلبك بنجاح، سنتصل بك للتأكيد.";
+    });
+
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      document.getElementById("storeView").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+    });
+    document.getElementById("backToStoreBtn").addEventListener("click", () => {
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("storeView").classList.remove("hidden");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      if (document.getElementById("adminEmail").value && document.getElementById("adminPass").value) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboard").classList.remove("hidden");
+        renderOrders();
+      }
+    });
+
+    document.getElementById("addProductForm").addEventListener("submit", e => {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById("pName").value.trim(),
+        cat: document.getElementById("pCat").value,
+        price: Number(document.getElementById("pPrice").value),
+        oldPrice: Number(document.getElementById("pOldPrice").value) || null,
+        img: document.getElementById("pImg").value.trim() || "./logo.webp"
+      });
+      saveState();
+      renderProducts();
+      e.target.reset();
+    });
+
+    function renderOrders() {
+      const tbody = document.getElementById("ordersTableBody");
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>${o.name}</td>
+          <td>${o.phone}</td>
+          <td>${o.wilaya}</td>
+          <td>${o.items}</td>
+          <td>${o.total}</td>
+        </tr>
+      `).join("");
+    }
+
+    renderProducts();
+    updateSummary();
+  </script>
+</body>
+</html>
